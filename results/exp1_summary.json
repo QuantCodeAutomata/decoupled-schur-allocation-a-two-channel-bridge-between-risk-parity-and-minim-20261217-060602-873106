@@ -1,0 +1,13 @@
+{
+  "n_universes": 200,
+  "hrp_recovery_max_abs_error": 2.220446049250313e-16,
+  "hrp_budget_max_abs_error": 4.440892098500626e-16,
+  "minvar_recovery_max_rel_error": 1.0268652756652745e-15,
+  "min_ratio_lmin_Q_over_lmin_Sigma": 1.0000033143330351,
+  "max_ratio_lmax_Q_over_lmax_Sigma": 0.9999997494738694,
+  "max_ratio_kappa_Q_over_kappa_Sigma": 0.9993812178400246,
+  "long_only_min_weight": 0.005499891633546992,
+  "long_only_max_gross_leverage_deviation": 4.440892098500626e-16,
+  "scale_invariance_max_rel_error": 1.9663243489455702e-15,
+  "scale_invariance_max_normalized_portfolio_change": 4.163336342344337e-16
+}
