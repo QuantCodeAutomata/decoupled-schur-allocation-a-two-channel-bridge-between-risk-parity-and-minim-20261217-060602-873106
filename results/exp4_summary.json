@@ -1,0 +1,47 @@
+{
+  "population_lambda_min": 0.010165509875012921,
+  "table2": [
+    {
+      "T": 2000,
+      "max_lev_g_gt_h": 1.338468458555161,
+      "max_lev_h_gt_g": 23.52834718536124,
+      "max_lev_diagonal": 1.3991446091916044,
+      "max_cond": 40.05997201500703,
+      "min_cond": 40.05997201500703,
+      "cond_range_over_h_max_rel": 0.0,
+      "h0_edge_max_abs_lev_minus_1": 0.0,
+      "min_budget_grid": 0.025184386093063338
+    },
+    {
+      "T": 40,
+      "max_lev_g_gt_h": 1.7252701824577745,
+      "max_lev_h_gt_g": 12.144616700738027,
+      "max_lev_diagonal": 1.8556956108817784,
+      "max_cond": 67.26580494472059,
+      "min_cond": 56.63237145856967,
+      "cond_range_over_h_max_rel": 0.0,
+      "h0_edge_max_abs_lev_minus_1": 0.0,
+      "min_budget_grid": 0.05775683409745938
+    }
+  ],
+  "detection": [
+    {
+      "T": 40,
+      "n_draws": 200,
+      "n_flagged": 41,
+      "pct_flagged": 20.5
+    },
+    {
+      "T": 250,
+      "n_draws": 200,
+      "n_flagged": 22,
+      "pct_flagged": 11.0
+    },
+    {
+      "T": 2000,
+      "n_draws": 200,
+      "n_flagged": 0,
+      "pct_flagged": 0.0
+    }
+  ]
+}
