@@ -17,6 +17,8 @@ import pandas as pd
 import requests
 from dotenv import load_dotenv
 
+from src import config
+
 API_ROOT = "https://quantx-api.limex.pro/apis/dataloader"
 FIELDS = ("open", "high", "low", "close", "volume")
 BATCH_SIZE = 15  # tickers per request; batches are split by ticker, never by date
@@ -204,3 +206,36 @@ def load_ohlcv(
     bars.to_csv(bars_path, index=False)
     meta_path.write_text(json.dumps(meta, indent=2, default=str))
     return bars, meta
+
+
+def load_universe_returns(use_cache: bool = True) -> tuple[dict[str, pd.DataFrame], dict]:
+    """Simple daily returns of the seven universes U1-U7 (Sec. 5.1, Table A1).
+
+    Dividend-adjusted closes are forward-filled and converted to simple returns;
+    each panel starts at its first return date and ends at ``config.PANEL_END``.
+    U7 uses a seven-day calendar; the ETF closes are forward-filled over weekends/holidays.
+    Columns carry the paper's (Yahoo-style) tickers.
+    """
+    symbol = {t: config.CRYPTO_TICKERS.get(t, t) for tickers in config.UNIVERSES.values() for t in tickers}
+    bars, meta = load_ohlcv(
+        sorted(set(symbol.values())), config.PANEL_START, config.PANEL_END, "1d",
+        identity_date=config.PANEL_END, use_cache=use_cache,
+    )
+    close = bars.pivot(index="date", columns="ticker", values="close").sort_index()
+    inverse = {v: k for k, v in symbol.items()}
+    close = close.rename(columns=inverse)
+    panels: dict[str, pd.DataFrame] = {}
+    for code, tickers in config.UNIVERSES.items():
+        px = close[tickers]
+        first = pd.Timestamp(config.UNIVERSE_FIRST_RETURN[code])
+        if code in config.SEVEN_DAY_UNIVERSES:
+            calendar = pd.date_range(config.PANEL_START, config.PANEL_END, freq="D")
+        else:
+            equity = [t for t in tickers if t not in config.CRYPTO_TICKERS]
+            calendar = close.index[close[equity].notna().any(axis=1)]
+        px = px.reindex(calendar).ffill()
+        ret = px.pct_change().loc[first:config.PANEL_END]
+        if ret.isna().any().any():
+            raise DataloaderError(f"{code}: missing prices after forward-fill: {ret.columns[ret.isna().any()].tolist()}")
+        panels[code] = ret
+    return panels, meta

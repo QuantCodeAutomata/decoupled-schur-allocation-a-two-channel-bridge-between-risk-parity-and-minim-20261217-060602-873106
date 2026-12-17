@@ -1,0 +1,20 @@
+{
+  "total_updates": 980,
+  "exp_windows_nonpositive_11pt": 0,
+  "exp_windows_nonpositive_dense": 0,
+  "exp_min_net_to_gross_dense": 0.16208600082729602,
+  "non_massive_sources": {
+    "AVGO": "yahoo",
+    "BND": "yahoo",
+    "DBC": "yahoo",
+    "EWJ": "yahoo",
+    "EWU": "yahoo",
+    "GOOGL": "yahoo",
+    "MTUM": "yahoo",
+    "QQQ": "yahoo",
+    "QUAL": "yahoo",
+    "SIZE": "yahoo",
+    "USMV": "yahoo",
+    "VLUE": "yahoo"
+  }
+}

@@ -73,3 +73,55 @@ EXP4_COV_DDOF = 1  # sample covariance denominator T - ddof (not specified in th
 EXP4_SPLIT_TOP = 8  # top split at the true block boundary (Sec. 4.3)
 EXP4_LEVERAGE_EDGE_TOL = 1e-10  # tolerance for "leverage one" on the h = 0 edge (numerical precision)
 EXP4_SINGULARITY_ZERO_TOL = 0.0  # budgets are flagged when their sign differs between adjacent grid points
+
+# ---------------------------------------------------------------- empirical pipeline shared by exp_5, exp_6, exp_7 (Sec. 5.1, App. A)
+UNIVERSES = {
+    "U1": ["AAPL", "MSFT", "GOOGL", "AMZN", "META", "NVDA", "JPM", "V", "JNJ", "WMT", "PG", "MA", "HD", "CVX", "XOM",
+           "ABBV", "PFE", "KO", "PEP", "MRK", "BAC", "COST", "TMO", "AVGO", "CSCO", "ACN", "MCD", "ADBE", "ORCL", "LLY"],
+    "U2": ["SPY", "QQQ", "IWM", "EFA", "EEM", "VNQ", "TLT", "IEF", "SHY", "AGG", "BND", "LQD", "HYG", "TIP", "EMB", "MUB"],
+    "U3": ["AAPL", "MSFT", "GOOGL", "AMZN", "META", "NVDA", "JPM", "JNJ", "WMT", "PG", "XOM", "CVX", "KO", "PEP", "MRK",
+           "HD", "MA", "V", "ADBE", "CSCO", "TLT", "IEF", "LQD", "AGG"],
+    "U4": ["XLK", "XLF", "XLE", "XLV", "XLI", "XLY", "XLP", "XLU", "XLB", "MTUM", "QUAL", "USMV", "VLUE", "SIZE"],
+    "U5": ["GLD", "SLV", "DBC", "DBA", "SPY", "IWM", "EFA", "EEM", "QQQ", "VNQ"],
+    "U6": ["EWJ", "EWG", "EWU", "EWC", "EWA", "EWY", "EWZ", "EWW", "TLT", "IEF"],
+    "U7": ["BTC-USD", "ETH-USD", "SPY", "QQQ", "IWM", "GLD", "TLT"],
+}  # ticker lists of Table A1 (Yahoo-style symbols as in the paper)
+UNIVERSE_FIRST_RETURN = {
+    "U1": "2014-01-03", "U2": "2010-01-05", "U3": "2014-01-03", "U4": "2014-01-03",
+    "U5": "2010-01-05", "U6": "2010-01-05", "U7": "2018-01-03",
+}  # first return date of each panel (Table A1)
+UNIVERSE_FIRST_UPDATE_PAPER = {
+    "U1": "2015-12-29", "U2": "2011-12-28", "U3": "2015-12-29", "U4": "2015-12-29",
+    "U5": "2011-12-28", "U6": "2011-12-28", "U7": "2019-05-18",
+}  # first allocation update date reported in Table A1
+UNIVERSE_UPDATES_PAPER = {"U1": 120, "U2": 168, "U3": 120, "U4": 120, "U5": 168, "U6": 168, "U7": 116}  # update counts (Table 3)
+UNIVERSE_EFFECTIVE_PAPER = {"U1": 30, "U2": 15, "U3": 24, "U4": 14, "U5": 10, "U6": 10, "U7": 7}  # effective dimensions (Table 3)
+UNIVERSE_SLEEVES_PAPER = {
+    "U1": (1, 29), "U2": (7, 8), "U3": (4, 20), "U4": (1, 13), "U5": (2, 8), "U6": (2, 8), "U7": (2, 5),
+}  # median sleeve sizes (Table 3)
+UNIVERSE_CHANGES_PAPER = {"U1": 8, "U2": 13, "U3": 8, "U4": 0, "U5": 8, "U6": 0, "U7": 15}  # sleeve-size change frequency, % (Table 3)
+CRYPTO_TICKERS = {"BTC-USD": "X:BTCUSD", "ETH-USD": "X:ETHUSD"}  # Dataloader symbols of the crypto series (Massive X: prefix)
+SEVEN_DAY_UNIVERSES = ["U7"]  # universes on a seven-day calendar with forward-filled ETF prices (Sec. 5.1)
+PANEL_START = "2009-12-31"  # first date requested from the data provider, before every first return (Table A1)
+PANEL_END = "2025-12-30"  # final return date of every universe (App. A)
+ESTIMATION_WINDOW = 500  # observations per rolling covariance window (Sec. 5.1)
+UPDATE_STEP = 21  # observations between target updates (Sec. 5.1)
+VOL_SCREEN = 0.02  # annualized volatility below which an asset is excluded within a window (Sec. 5.1)
+COV_DDOF = 1  # sample covariance denominator T - ddof (not specified in the paper)
+TOP_SPLIT_RULE = "merge_height"  # top split rule of S = (merge height, midpoint) (Sec. 5.1)
+N_JOBS = 4  # worker processes for the rolling-window allocation (runtime setting)
+
+# ---------------------------------------------------------------- exp_5: budget diagnostics (Sec. 5.2)
+EXP5_DENSE_GRID_N = 201  # points of the dense diagonal grid gamma in [0, 1] (Sec. 5.2)
+EXP5_REFINE_TOL = 1e-10  # xtol of the bounded local minimization of the budget around the dense-grid minimum (procedure not specified)
+EXP5_NONPOSITIVE_TOL = 0.0  # a budget z <= this value counts as nonpositive (Sec. 5.2)
+
+# ---------------------------------------------------------------- exp_6: volatility comparisons (Sec. 5.3)
+EXP6_NW_LAG = 8  # Newey-West (Bartlett) lag floor(4 (T/100)^(2/9)) quoted for the paired tests (Sec. 5.3)
+EXP6_N_PARAMETER_VALUES = 11  # Bonferroni multiplier: number of grid parameter values (Sec. 5.3)
+EXP6_N_UNIVERSES = 7  # across-universe Bonferroni multiplier (Sec. 5.3)
+EXP6_STD_DDOF = 1  # ddof of the daily standard deviation used for annualized volatility (not specified in the paper)
+
+# ---------------------------------------------------------------- exp_7: return, drawdown, leverage caps, turnover (Sec. 5.4-5.5)
+EXP7_LEVERAGE_CAPS = [1.0, 1.5, "mvo", None]  # gross-leverage caps: 1.0, 1.5, minimum-variance level, none (Sec. 5.5, Table 7)
+EXP7_COST_BP = 10.0  # one-way proportional trading cost in basis points (Sec. 5.5)
